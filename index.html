@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mainasara Trading Company - Connecting Markets, Delivering Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 20, 25, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.8) 0%, rgba(26, 35, 50, 0.8) 100%), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #0f1419;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, #ffed4e, #ffd700);
+        }
+
+        .section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ffd700;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 2px;
+        }
+
+        .about {
+            background: rgba(26, 35, 50, 0.5);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mission, .vision {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #ffd700;
+        }
+
+        .mission h4, .vision h4 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .services {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(26, 35, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #0f1419;
+        }
+
+        .products {
+            background: rgba(26, 35, 50, 0.5);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(15, 20, 25, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #1a2332, #0f1419);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ffd700;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-choose {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-card {
+            background: rgba(26, 35, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #0f1419;
+        }
+
+        .timeline {
+            background: rgba(26, 35, 50, 0.5);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ffd700, #ffed4e);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin: 2rem 0;
+            position: relative;
+            width: 50%;
+            padding: 2rem;
+            background: rgba(15, 20, 25, 0.9);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50%;
+            border: 4px solid #0f1419;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            right: -14px;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            left: -14px;
+        }
+
+        .timeline-year {
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .team {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: rgba(26, 35, 50, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .team-image {
+            height: 250px;
+            background: linear-gradient(45deg, #1a2332, #0f1419);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ffd700;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonials {
+            background: rgba(26, 35, 50, 0.5);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: rgba(15, 20, 25, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .testimonial-author {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: rgba(26, 35, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-form h3 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            background: rgba(15, 20, 25, 0.5);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .contact-info {
+            background: rgba(26, 35, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-info h3 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            color: #ffd700;
+            margin-right: 1rem;
+            width: 20px;
+        }
+
+        footer {
+            background: rgba(15, 20, 25, 0.9);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: #ffd700;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffed4e;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            nav .container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            nav ul li {
+                margin-left: 1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                width: 80%;
+                left: 10% !important;
+            }
+
+            .timeline-item::before {
+                left: -14px !important;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo">Mainasara Trading Company</a>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#timeline">Journey</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Mainasara Trading Company</h1>
+            <p>Connecting Markets, Delivering Excellence</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <section id="about" class="section about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2010, Mainasara Trading Company has been at the forefront of international trade, bridging markets and delivering unparalleled excellence. With over a decade of experience, we have built a reputation for reliability, innovation, and customer-centric solutions that drive business growth worldwide.</p>
+                    <p>Our journey began with a vision to create seamless connections between suppliers and buyers across continents. Today, we stand as a testament to what dedication, expertise, and a commitment to quality can achieve in the global marketplace.</p>
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <h4>Our Mission</h4>
+                            <p>To be the premier global trading partner, facilitating seamless international commerce while maintaining the highest standards of integrity, quality, and customer satisfaction.</p>
+                        </div>
+                        <div class="vision">
+                            <h4>Our Vision</h4>
+                            <p>To become the world's most trusted trading company, recognized for our innovative solutions, extensive network, and unwavering commitment to excellence in every transaction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Why Trust Us</h3>
+                    <p>At Mainasara Trading Company, trust is the foundation of everything we do. Our clients choose us because we deliver:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">✓</strong> Unmatched expertise in global markets</li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">✓</strong> Transparent and ethical business practices</li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">✓</strong> Cutting-edge logistics and supply chain solutions</li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">✓</strong> Personalized service tailored to your needs</li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: #ffd700;">✓</strong> Proven track record of successful partnerships</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚢</div>
+                    <h3>Import & Export</h3>
+                    <p>We specialize in seamless import and export operations across multiple industries. Our extensive network and expertise ensure your goods reach their destination efficiently and cost-effectively, navigating complex international regulations with ease.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Wholesale & Distribution</h3>
+                    <p>Our wholesale and distribution services provide comprehensive solutions for bulk orders and large-scale supply chains. We manage inventory, warehousing, and delivery to ensure your products are available when and where you need them.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚛</div>
+                    <h3>Logistics & Supply Chain</h3>
+                    <p>From procurement to final delivery, our logistics experts design and manage end-to-end supply chain solutions. We optimize routes, reduce costs, and ensure timely delivery through our global network of partners and advanced tracking systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🏭</div>
+                    <div class="product-info">
+                        <h3>Industrial Machinery</h3>
+                        <p>High-quality industrial equipment and machinery for manufacturing and production facilities worldwide.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">⚡</div>
+                    <div class="product-info">
+                        <h3>Electronics & Components</h3>
+                        <p>Cutting-edge electronic components and consumer electronics from leading global manufacturers.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌾</div>
+                    <div class="product-info">
+                        <h3>Agricultural Products</h3>
+                        <p>Premium agricultural commodities and equipment supporting global food supply chains.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🏗️</div>
+                    <div class="product-info">
+                        <h3>Construction Materials</h3>
+                        <p>Durable construction materials and supplies for infrastructure projects across continents.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🛢️</div>
+                    <div class="product-info">
+                        <h3>Energy Products</h3>
+                        <p>Reliable energy solutions and petroleum products for industrial and commercial applications.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💊</div>
+                    <div class="product-info">
+                        <h3>Medical Supplies</h3>
+                        <p>Essential medical equipment and supplies ensuring healthcare access worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose" class="section why-choose">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="why-choose-grid">
+                <div class="why-card">
+                    <div class="why-icon">🏆</div>
+                    <h3>Decades of Experience</h3>
+                    <p>Over 13 years of proven expertise in international trade and logistics.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🌍</div>
+                    <h3>Global Reach</h3>
+                    <p>Extensive network spanning 50+ countries and 6 continents.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🔒</div>
+                    <h3>Trusted Partnerships</h3>
+                    <p>Long-standing relationships with verified suppliers and clients worldwide.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Rigorous quality control processes ensuring premium product standards.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💡</div>
+                    <h3>Innovative Solutions</h3>
+                    <p>Cutting-edge technology and creative approaches to complex trading challenges.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <h3>Customer-Centric</h3>
+                    <p>Dedicated support and personalized service for every client relationship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="section timeline">
+        <div class="container">
+            <h2>Our Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-year">2010</div>
+                    <h3>Foundation</h3>
+                    <p>Mainasara Trading Company was established with a vision to revolutionize international trade through innovative solutions and unparalleled service.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2012</div>
+                    <h3>First Major Contract</h3>
+                    <p>Secured our first multi-million dollar contract, establishing our reputation as a reliable trading partner in the global market.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <h3>Global Expansion</h3>
+                    <p>Expanded operations to Asia and Europe, building a comprehensive network of suppliers and partners across three continents.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2018</div>
+                    <h3>Technology Integration</h3>
+                    <p>Implemented advanced logistics technology and digital tracking systems, enhancing efficiency and transparency in our operations.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <h3>Pandemic Resilience</h3>
+                    <p>Successfully navigated global challenges, adapting our supply chains and maintaining service excellence during unprecedented times.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <h3>Sustainable Trading</h3>
+                    <p>Launched eco-friendly initiatives and sustainable trading practices, committing to responsible global commerce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section team">
+        <div class="container">
+            <h2>Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-image">👨‍💼</div>
+                    <div class="team-info">
+                        <h3>Ahmed Mainasara</h3>
+                        <p>CEO & Founder</p>
+                        <p>Visionary leader with 15+ years in international trade, driving strategic growth and innovation.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-image">👩‍💼</div>
+                    <div class="team-info">
+                        <h3>Fatima Mainasara</h3>
+                        <p>COO & Co-Founder</p>
+                        <p>Operations expert ensuring seamless execution and exceptional client satisfaction.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-image">👨‍💻</div>
+                    <div class="team-info">
+                        <h3>Muhammad Ali</h3>
+                        <p>Chief Technology Officer</p>
+                        <p>Tech innovator implementing cutting-edge solutions for logistics and supply chain management.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-image">👩‍💼</div>
+                    <div class="team-info">
+                        <h3>Amina Hassan</h3>
+                        <p>Head of Global Relations</p>
+                        <p>International relations specialist building and maintaining strategic partnerships worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Mainasara Trading Company has been our trusted partner for over 8 years. Their reliability and expertise in international logistics have been instrumental in our global expansion."</p>
+                    <p class="testimonial-author">- Sarah Johnson, CEO, GlobalTech Industries</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Exceptional service and unparalleled knowledge of international markets. They consistently deliver on their promises and go above and beyond for their clients."</p>
+                    <p class="testimonial-author">- Michael Chen, Director, Pacific Trade Group</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The team's dedication to quality and customer satisfaction is remarkable. They've helped us navigate complex supply chains with ease and efficiency."</p>
+                    <p class="testimonial-author">- Elena Rodriguez, Procurement Manager, EuroCorp</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"In a competitive market, Mainasara stands out for their transparency, professionalism, and ability to deliver innovative solutions tailored to our specific needs."</p>
+                    <p class="testimonial-author">- David Thompson, VP Operations, Atlantic Logistics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3>Get In Touch</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@mainasaratrading.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Trade Boulevard, Global City, GC 12345</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Mainasara Trading Company. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal sections on scroll
+        function revealOnScroll() {
+            const sections = document.querySelectorAll('.section');
+            const scrollTop = window.pageYOffset;
+
+            sections.forEach(section => {
+                const offset = section.offsetTop - window.innerHeight + 100;
+                if (scrollTop > offset) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('.service-card, .product-card, .why-card, .team-member, .testimonial').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
